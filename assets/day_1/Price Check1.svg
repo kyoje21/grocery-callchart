@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1183.38 830.65">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #9b5de5;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Day_One" data-name="Day One">
+    <g id="Price_Check1" data-name="Price Check1">
+      <circle class="cls-1" cx="40.46" cy="790.19" r="40.08"/>
+      <circle class="cls-1" cx="741.78" cy="40.46" r="40.08"/>
+      <circle class="cls-1" cx="459.69" cy="67.65" r="40.08"/>
+      <circle class="cls-1" cx="1142.92" cy="63.8" r="40.08"/>
+    </g>
+  </g>
+</svg>

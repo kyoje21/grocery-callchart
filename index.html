@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grocery Store Call Chart</title>
+
+<style>
+/* ---------------- GLOBAL STYLE ---------------- */
+body {
+  margin: 0;
+  background: #0f1113;
+  color: #e6e6e6;
+  font-family: "Inter", sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 22px 0;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+/* ---------------- MAIN LAYOUT ---------------- */
+.container {
+  display: flex;
+  flex-direction: row; /* MAP LEFT, SIDEBAR RIGHT */
+  gap: 22px;
+  padding: 20px;
+  height: calc(100vh - 110px);
+  box-sizing: border-box;
+}
+
+/* ---------------- MAP AREA (1920x1080 exact scaling) ---------------- */
+.map-wrapper {
+  flex: 1;
+  background: #1c1f23;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+
+  /* Maintain perfect 16:9 ratio */
+  aspect-ratio: 16 / 9;
+
+  /* Center content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.map-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#floorMap {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Prevents distortion */
+}
+
+/* Overlays perfectly match PNG scaling */
+.overlay-container {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  display: none;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  width: 360px;
+  background: #14171a;
+  padding: 18px;
+  border-radius: 14px;
+  overflow-y: auto;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+/* Card styling */
+.card {
+  background: #1c1f23;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 0 1px #2a2f34;
+}
+
+.card h3 {
+  margin: 0 0 14px 0;
+  color: #ffdd57;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------------- DAY SELECTION ---------------- */
+.day-buttons-row {
+  display: flex;
+  gap: 10px;
+}
+
+.day-buttons-row button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  background: #2d3136;
+  border: 1px solid #3a3f45;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.day-buttons-row button.active {
+  background: #ffdd57;
+  color: black;
+  font-weight: 600;
+}
+
+/* ---------------- ACCORDION ---------------- */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #2a2f34;
+}
+
+.accordion-body {
+  display: none;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.chevron.open {
+  transform: rotate(90deg);
+}
+
+/* ---------------- FILTER LIST ---------------- */
+.select-all-btn {
+  background: #2d3136;
+  border: 1px solid #3a3f45;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+}
+
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-row .left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* colored dots */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-cs { background: #e63946; }
+.dot-cold { background: #4da8da; }
+.dot-price { background: #9b5de5; }
+.dot-clean { background: #f8961e; }
+.dot-carts { background: #ffd166; }
+
+.badge {
+  background: #3a3f45;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.total-line {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #333;
+  text-align: right;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<header>Grocery Store Call Chart</header>
+
+<div class="container">
+
+  <!-- LEFT SIDE: MAP -->
+  <div class="map-wrapper">
+    <div class="map-inner">
+      <img id="floorMap" src="assets/Grocery Floor Map.png">
+
+      <div class="overlay-container">
+        <img id="day1" src="assets/day_1.svg">
+        <img id="day2" src="assets/day_2.svg">
+        <img id="day3" src="assets/day_3.svg">
+        <img id="combined1" src="assets/day_1.svg">
+        <img id="combined2" src="assets/day_2.svg">
+        <img id="combined3" src="assets/day_3.svg">
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- OVERVIEW -->
+    <div class="card">
+      <h3>Overview</h3>
+      <p>This visualization maps where intercom calls were recived
+        and whether they were answered or not in a grocery store over a three-day period.
+        Use filters and day selections to explore patterns. 
+      </p>
+    </div>
+
+    <!-- DAY SELECTION -->
+    <div class="card">
+      <h3>Day Selection</h3>
+
+      <div class="day-buttons-row">
+        <button class="active" data-day="1">Day 1</button>
+        <button data-day="2">Day 2</button>
+        <button data-day="3">Day 3</button>
+        <button data-day="combined">Combined</button>
+      </div>
+    </div>
+
+    <!-- FILTER TASKS -->
+    <div class="card">
+      <div class="accordion-header" data-target="filters">
+        <span>Filter Tasks</span>
+        <span class="chevron" id="chevron-filters">▶</span>
+      </div>
+
+      <div class="accordion-body" id="filters">
+
+        <button class="select-all-btn" id="selectAllBtn">Deselect All</button>
+
+        <div class="filter-list">
+
+          <label class="filter-row">
+            <div class="left">
+              <input type="checkbox" data-cat="Customer_Service" checked>
+              <span class="dot dot-cs"></span>
+              Customer Service
+            </div>
+            <span class="badge" id="count-cs">0</span>
+          </label>
+
+          <label class="filter-row">
+            <div class="left">
+              <input type="checkbox" data-cat="Cold_Returns" checked>
+              <span class="dot dot-cold"></span>
+              Cold Returns
+            </div>
+            <span class="badge" id="count-cold">0</span>
+          </label>
+
+          <label class="filter-row">
+            <div class="left">
+              <input type="checkbox" data-cat="Price_Check" checked>
+              <span class="dot dot-price"></span>
+              Price Check
+            </div>
+            <span class="badge" id="count-price">0</span>
+          </label>
+
+          <label class="filter-row">
+            <div class="left">
+              <input type="checkbox" data-cat="Clean_Ups" checked>
+              <span class="dot dot-clean"></span>
+              Clean Ups
+            </div>
+            <span class="badge" id="count-clean">0</span>
+          </label>
+
+          <label class="filter-row">
+            <div class="left">
+              <input type="checkbox" data-cat="Carts" checked>
+              <span class="dot dot-carts"></span>
+              Carts
+            </div>
+            <span class="badge" id="count-carts">0</span>
+          </label>
+
+        </div>
+
+        <div class="total-line">
+          Total Tasks: <span id="count-total">0</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ---------------- ACCORDION ---------------- */
+document.querySelectorAll(".accordion-header").forEach(header => {
+  header.addEventListener("click", () => {
+    const target = document.getElementById(header.dataset.target);
+    const chev = header.querySelector(".chevron");
+    const open = target.style.display === "block";
+    target.style.display = open ? "none" : "block";
+    chev.classList.toggle("open", !open);
+  });
+});
+
+/* ---------------- DAY SWITCHING ---------------- */
+const dayButtons = document.querySelectorAll(".day-buttons-row button");
+const overlays = {
+  "1": ["day1"],
+  "2": ["day2"],
+  "3": ["day3"],
+  "combined": ["combined1", "combined2", "combined3"]
+};
+
+dayButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    dayButtons.forEach(b => b.classList.remove("active"));
+    btn.addEventListener("click", () => {
+
+    });
+
+    btn.classList.add("active");
+
+    const target = btn.dataset.day;
+
+    document.querySelectorAll(".overlay-container img").forEach(img => {
+      img.style.display = "none";
+      img.style.opacity = 0;
+    });
+
+    overlays[target].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.display = "block";
+      setTimeout(() => el.style.opacity = 1, 20);
+    });
+
+    applyFilters();
+    updateTaskCounts();
+  });
+});
+
+/* ---------------- FILTER SYSTEM ---------------- */
+const checkboxes = document.querySelectorAll(".filter-list input");
+
+function applyFilters() {
+  const activeDay = document.querySelector(".day-buttons-row button.active").dataset.day;
+  let activeImages = activeDay === "combined"
+    ? ["combined1", "combined2", "combined3"]
+    : [`day${activeDay}`];
+
+  activeImages.forEach(id => {
+    const svgImg = document.getElementById(id);
+
+    fetch(svgImg.src)
+      .then(res => res.text())
+      .then(svgText => {
+        const parser = new DOMParser();
+        const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+
+        checkboxes.forEach(cb => {
+          const cat = cb.dataset.cat;
+          const visible = cb.checked;
+          const groups = svgDoc.querySelectorAll(`[id^='${cat}']`);
+          groups.forEach(g => g.style.display = visible ? "block" : "none");
+        });
+
+        const serializer = new XMLSerializer();
+        svgImg.src =
+          "data:image/svg+xml;base64," +
+          btoa(serializer.serializeToString(svgDoc.documentElement));
+      });
+  });
+}
+
+/* ---------------- SELECT ALL ---------------- */
+const selectAllBtn = document.getElementById("selectAllBtn");
+
+selectAllBtn.addEventListener("click", () => {
+  const allChecked = [...checkboxes].every(cb => cb.checked);
+  checkboxes.forEach(cb => (cb.checked = !allChecked));
+  selectAllBtn.textContent = allChecked ? "Select All" : "Deselect All";
+  applyFilters();
+  updateTaskCounts();
+});
+
+/* ---------------- UPDATE COUNTS ---------------- */
+function updateTaskCounts() {
+  const activeDay = document.querySelector(".day-buttons-row button.active").dataset.day;
+
+  const categories = {
+    Customer_Service: 0,
+    Cold_Returns: 0,
+    Price_Check: 0,
+    Clean_Ups: 0,
+    Carts: 0,
+  };
+
+  const dayMapping = {
+    1: ["day_1.svg"],
+    2: ["day_2.svg"],
+    3: ["day_3.svg"],
+    combined: ["day_1.svg", "day_2.svg", "day_3.svg"],
+  };
+
+  const svgFiles = dayMapping[activeDay];
+
+  Promise.all(svgFiles.map((file) => fetch(`assets/${file}`).then((res) => res.text()))).then(
+    (allSVGs) => {
+      allSVGs.forEach((svgText) => {
+        const parser = new DOMParser();
+        const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+
+        Object.keys(categories).forEach((cat) => {
+          const groups = svgDoc.querySelectorAll(`[id^='${cat}']`);
+          groups.forEach((g) => {
+            categories[cat] += g.querySelectorAll("circle").length;
+            categories[cat] += g.querySelectorAll("polygon").length;
+          });
+        });
+      });
+
+      document.getElementById("count-cs").textContent = categories.Customer_Service;
+      document.getElementById("count-cold").textContent = categories.Cold_Returns;
+      document.getElementById("count-price").textContent = categories.Price_Check;
+      document.getElementById("count-clean").textContent = categories.Clean_Ups;
+      document.getElementById("count-carts").textContent = categories.Carts;
+
+      const total = Object.values(categories).reduce((a, b) => a + b, 0);
+      document.getElementById("count-total").textContent = total;
+    }
+  );
+}
+
+// Initialize
+updateTaskCounts();
+checkboxes.forEach((cb) =>
+  cb.addEventListener("change", () => {
+    applyFilters();
+    updateTaskCounts();
+  })
+);
+</script>
+</body>
+</html>

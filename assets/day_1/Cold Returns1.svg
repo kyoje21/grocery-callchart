@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747.94 950.76">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #4da8da;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Day_One" data-name="Day One">
+    <g id="Cold_Returns1" data-name="Cold Returns1">
+      <circle class="cls-1" cx="40.46" cy="40.46" r="40.08"/>
+      <circle class="cls-1" cx="700.41" cy="349.97" r="40.08"/>
+      <circle class="cls-1" cx="700.52" cy="910.3" r="40.08"/>
+      <circle class="cls-1" cx="594.77" cy="570.43" r="40.08"/>
+      <circle class="cls-1" cx="652.63" cy="256.19" r="40.08"/>
+      <polygon class="cls-1" points="736.96 757.11 747.41 767.78 724.73 789.99 746.93 812.67 736.26 823.12 714.05 800.44 691.38 822.64 680.93 811.97 703.61 789.77 681.4 767.09 692.07 756.64 714.28 779.32 736.96 757.11"/>
+    </g>
+  </g>
+</svg>

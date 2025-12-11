@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115.26 602.34">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e63946;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Day_One" data-name="Day One">
+    <g id="Customer_Service1" data-name="Customer Service1">
+      <circle class="cls-1" cx="74.81" cy="40.46" r="40.08"/>
+      <polygon class="cls-1" points="56.56 535.8 67 546.47 44.32 568.68 66.53 591.36 55.86 601.81 33.65 579.13 10.98 601.33 .53 590.66 23.2 568.46 1 545.78 11.67 535.33 33.88 558.01 56.56 535.8"/>
+    </g>
+  </g>
+</svg>

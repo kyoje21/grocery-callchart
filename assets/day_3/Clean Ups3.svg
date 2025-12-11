@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1389.5 168.95">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8961e;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Day_Three" data-name="Day Three">
+    <g id="Clean_Ups3" data-name="Clean Ups3">
+      <circle class="cls-1" cx="40.46" cy="128.49" r="40.08"/>
+      <circle class="cls-1" cx="1349.04" cy="40.46" r="40.08"/>
+    </g>
+  </g>
+</svg>

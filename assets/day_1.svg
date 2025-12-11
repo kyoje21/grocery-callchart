@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Day_One" data-name="Day One" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e63946;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+
+      .cls-2 {
+        fill: #f6d55c;
+      }
+
+      .cls-3 {
+        fill: #4da8da;
+      }
+
+      .cls-4 {
+        fill: #9b5de5;
+      }
+    </style>
+  </defs>
+  <g id="Customer_Service1" data-name="Customer Service1">
+    <circle class="cls-1" cx="3511.32" cy="790.69" r="40.08"/>
+    <polygon class="cls-1" points="3493.08 1286.03 3503.52 1296.7 3480.84 1318.91 3503.05 1341.59 3492.38 1352.04 3470.17 1329.36 3447.5 1351.56 3437.05 1340.89 3459.72 1318.69 3437.52 1296.01 3448.19 1285.56 3470.4 1308.24 3493.08 1286.03"/>
+  </g>
+  <g id="Cold_Returns1" data-name="Cold Returns1">
+    <circle class="cls-3" cx="2848.03" cy="344.81" r="40.08"/>
+    <circle class="cls-3" cx="3507.98" cy="654.32" r="40.08"/>
+    <circle class="cls-3" cx="3508.09" cy="1214.66" r="40.08"/>
+    <circle class="cls-3" cx="3402.35" cy="874.78" r="40.08"/>
+    <circle class="cls-3" cx="3460.2" cy="560.54" r="40.08"/>
+    <polygon class="cls-3" points="3544.53 1061.47 3554.98 1072.14 3532.3 1094.34 3554.51 1117.02 3543.83 1127.47 3521.63 1104.79 3498.95 1126.99 3488.51 1116.33 3511.18 1094.12 3488.97 1071.45 3499.65 1060.99 3521.86 1083.67 3544.53 1061.47"/>
+  </g>
+  <g id="Price_Check1" data-name="Price Check1">
+    <circle class="cls-4" cx="2259.29" cy="1065.58" r="40.08"/>
+    <circle class="cls-4" cx="2960.61" cy="315.84" r="40.08"/>
+    <circle class="cls-4" cx="2678.52" cy="343.03" r="40.08"/>
+    <circle class="cls-4" cx="3361.75" cy="339.18" r="40.08"/>
+  </g>
+  <g id="Carts1">
+    <circle class="cls-2" cx="3516.15" cy="914.89" r="40.08"/>
+    <polygon class="cls-2" points="3479.96 701.21 3490.41 711.88 3467.73 734.09 3489.93 756.77 3479.26 767.22 3457.05 744.54 3434.38 766.74 3423.93 756.07 3446.61 733.87 3424.4 711.19 3435.08 700.74 3457.28 723.42 3479.96 701.21"/>
+  </g>
+</svg>

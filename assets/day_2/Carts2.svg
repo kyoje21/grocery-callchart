@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.53 67.54">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f8961e;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+    </style>
+  </defs>
+  <g id="Day_Two" data-name="Day Two">
+    <g id="Carts2">
+      <polygon class="cls-1" points="56.56 1 67 11.67 44.32 33.88 66.53 56.56 55.86 67.01 33.65 44.33 10.98 66.53 .53 55.86 23.2 33.66 1 10.98 11.67 .53 33.88 23.21 56.56 1"/>
+    </g>
+  </g>
+</svg>
